@@ -1,0 +1,25 @@
+{{ 'form-builder.css' | asset_url | stylesheet_tag }}
+
+<div 
+class="form-builder-main"
+  id="form-builder-{{ block.id }}" 
+  data-block-id="{{ block.id }}"
+  data-handle="{{ block.settings.selected_form.form_handle }}"
+></div>
+
+{{ 'form-builder.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Form Builder",
+  "target": "section",
+  "settings": [
+    {
+      "type": "metaobject",
+      "id": "selected_form",
+      "label": "Select Form",
+      "metaobject_type": "form_builder"
+    }
+  ]
+}
+{% endschema %}
